@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #050608;
+    --bg-dark: #090a0f;
+    --bg-card: #0d0f17;
+    --bg-panel: #121522;
+    --bg-surface: #171b2a;
+    --border-dark: #202538;
+    --border-accent: #00ff88;
+    --signal-neon: #00ff88;
+    --signal-cyan: #00f0ff;
+    --signal-amber: #f59e0b;
+    --signal-red: #ef4444;
+    --signal-green: #00ff88;
+    --geospatial-cyan: #00f0ff;
+    --text-primary: #f4f4f2;
+    --text-muted: #8c92a4;
+
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Typography Classes */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Blur -> Sharp Reveal Keyframe Animation */
+@keyframes blurToSharp {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-reveal {
+  animation: blurToSharp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Depth Focus States */
+.focus-soft {
+  transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+  filter: blur(4px) saturate(0.6);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.focus-sharp {
+  transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+  filter: blur(0px) saturate(1);
+  opacity: 1;
+}
+
+/* Custom Tactical Grid & Scanline Backgrounds */
+.bg-tactical-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-noise-subtle {
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 85, 0, 0.03) 0%, transparent 70%),
+                    radial-gradient(circle at 80% 50%, rgba(0, 240, 255, 0.02) 0%, transparent 60%);
+}
+
+.scanline-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline-effect::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  z-index: 10;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Radar Sweep Keyframe */
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar {
+  animation: radar-sweep 8s linear infinite;
+}
+
+/* Pulse Beacon */
+@keyframes pulse-signal {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.12);
+  }
+}
+
+.animate-signal-pulse {
+  animation: pulse-signal 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #202538;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00ff88;
+}
+
+/* Tactical Selection */
+::selection {
+  background: #00ff88;
+  color: #000000;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-blur-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .focus-soft {
+    filter: none !important;
+    opacity: 0.5 !important;
+  }
+}
